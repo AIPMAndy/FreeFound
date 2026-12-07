@@ -1,0 +1,36 @@
+name: Visible brand browser regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/validate_data.py
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/brand_browser.py
+
+      - name: Verify deployed public bytes and browser task
+        if: github.event_name == 'push'
+        env:
+          BRAND_LIVE_URL: https://aipmandy.github.io/FreeFound/
+        run: python tests/brand_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brand-evidence
+          path: brand-evidence/
+          if-no-files-found: error

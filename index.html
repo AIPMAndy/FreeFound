@@ -21,6 +21,15 @@ footer{border-top:1px solid var(--line);padding:33px 0 45px;margin-top:66px;colo
 @media(max-width:860px){.journey{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.hero h1{letter-spacing:-2px}.nav a:not(.primary){display:none}}
 @media(max-width:590px){.shell{padding:0 16px}.hero{padding:63px 0 30px}.top-inner{height:62px}.hero h1{font-size:46px}.journey,.guide{grid-template-columns:1fr}.step{min-height:unset}.step .num{margin-bottom:15px}.section{margin:38px 0}.panel-head,.list{padding-left:17px;padding-right:17px}.helper{padding:13px 17px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.item{flex-direction:column;gap:9px}.proof,.cta{padding:24px;display:block}.proof .btn,.cta .right{margin-top:18px}.cta h2{font-size:27px}.nav .primary{padding:8px 12px}.btn{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Contact is secondary to the resource finder; keep its controls consistent. */
+.cta{background:var(--surface);border-color:var(--line);box-shadow:none}.cta .right .btn{min-height:44px;color:var(--ink);background:var(--surface);border-color:var(--line)}.wechat-id{user-select:all}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#101113;--surface:#1c1d20;--ink:#f5f5f7;--sub:#b9bec7;--line:#363940;--blue:#8cb8ff;--pale:#202f46;--mint:#19332b;--warning:#f3ca83;--shadow:none}
+.top{background:rgba(16,17,19,.92)}.nav a,.trust,.tab,.helper,.item p,.item .meta,.guide-card p,.checks li,footer{color:var(--sub)}.nav a.primary,.btn.dark{background:#f5f5f7;color:#141416;border-color:#f5f5f7}.nav a.primary:hover{background:#ddd}.eyebrow,.step .num,.tab.active{color:var(--blue);border-color:var(--line)}.panel,.guide-card,.filters input,.filters select,.helper{background:var(--surface);color:var(--ink);border-color:var(--line)}.helper strong{color:var(--ink)}.filters input::placeholder{color:var(--sub)}.item{border-color:var(--line)}.pill,.item-link{background:#303239;color:var(--ink)}.pill.blue{background:var(--pale);color:var(--blue)}.pill.amber,.note{background:#30271b;color:#f3ca83;border-color:#6a5438}.note strong{color:#ffe0a7}.proof{background:#25272b}.proof .btn{color:var(--ink)}.cta button{color:var(--ink)}}
+
+/* The proof panel inherits white text; explicitly contrast its light button. */
+.proof .btn{background:#f5f5f7;color:#171719;border-color:#f5f5f7}.proof .btn:hover{background:#e5e5ea;color:#171719}
 </style>
 <link rel="canonical" href="https://aipmandy.github.io/FreeFound/">
 <meta property="og:url" content="https://aipmandy.github.io/FreeFound/">
@@ -61,9 +70,9 @@ footer{border-top:1px solid var(--line);padding:33px 0 45px;margin-top:66px;colo
 <div class="guide"><article class="guide-card"><h3>先验证的 5 件事</h3><ul class="checks"><li>可以描述清楚一个特定用户与高频问题</li><li>已经有能演示核心价值的产品或服务</li><li>有真实用户亲自尝试，而非只有朋友夸奖</li><li>有复用、留存、付款或明确采购意向等证据</li><li>知道下一笔钱将投入哪里、如何验证效果</li></ul></article>
 <article class="guide-card"><h3>也要考虑反例</h3><p>部分硬科技、医疗器械、芯片及重资产研发项目，确实可能需要在商业化前融资。判断依据是研发周期、资本开支、法规与里程碑，而非“融资越早越好”。</p><p>黑客松能训练交付与认识合作者，但获奖和 Demo 都不等于产品市场匹配。</p><a href="https://www.ycombinator.com/library" target="_blank" rel="noopener noreferrer">补充学习：YC 创业资料库 ↗</a></article></div>
 </section>
-<section class="section"><div class="cta"><div><div class="section-kicker">BY AI 酋长 ANDY</div><h2>想把想法真正做出来？</h2><p>FreeFound 免费开源。需要 AI 产品、个人成长或商业化相关咨询，可通过官网了解服务。微信搜索 <strong>AIPMAndy</strong>。</p></div><div class="right"><a class="btn dark" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">访问 Andy 官网 ↗</a><button class="btn" type="button" id="wechat">复制微信号 ↗</button></div></div></section>
+<section class="section" id="brand-contact"><div class="cta"><div><div class="section-kicker">BY AI 酋长 ANDY</div><h2>想把想法真正做出来？</h2><p>FreeFound 免费开源。需要 AI 产品、个人成长或商业化相关咨询，可通过官网了解服务。微信 <strong class="wechat-id">AIPMAndy</strong>。</p></div><div class="right"><button class="btn" type="button" id="wechat">复制微信号</button><a class="btn" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a class="btn" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a><a class="btn" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务 ↗</a></div></div></section>
 </main>
-<footer><div class="shell footer-inner"><span>© <span id="year"></span> FreeFound · AI 酋长 Andy · 免费开源，信息持续校对中</span><div class="links"><a href="https://github.com/AIPMAndy/FreeFound" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网</a><a href="https://github.com/AIPMAndy/FreeFound/issues" target="_blank" rel="noopener noreferrer">纠错反馈</a></div></div></footer>
+<footer><div class="shell footer-inner"><span>© <span id="year"></span> FreeFound · AI 酋长 Andy · 星觉科技 · 微信 AIPMAndy · 免费开源，信息持续校对中</span><div class="links"><a href="https://github.com/AIPMAndy/FreeFound" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网</a><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务</a><a href="https://github.com/AIPMAndy/FreeFound/issues" target="_blank" rel="noopener noreferrer">纠错反馈</a></div></div></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 <script>
 (function(){
