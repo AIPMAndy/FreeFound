@@ -27,6 +27,9 @@ footer{border-top:1px solid var(--line);padding:33px 0 45px;margin-top:66px;colo
 @media(prefers-color-scheme:dark){
 :root{color-scheme:dark;--bg:#101113;--surface:#1c1d20;--ink:#f5f5f7;--sub:#b9bec7;--line:#363940;--blue:#8cb8ff;--pale:#202f46;--mint:#19332b;--warning:#f3ca83;--shadow:none}
 .top{background:rgba(16,17,19,.92)}.nav a,.trust,.tab,.helper,.item p,.item .meta,.guide-card p,.checks li,footer{color:var(--sub)}.nav a.primary,.btn.dark{background:#f5f5f7;color:#141416;border-color:#f5f5f7}.nav a.primary:hover{background:#ddd}.eyebrow,.step .num,.tab.active{color:var(--blue);border-color:var(--line)}.panel,.guide-card,.filters input,.filters select,.helper{background:var(--surface);color:var(--ink);border-color:var(--line)}.helper strong{color:var(--ink)}.filters input::placeholder{color:var(--sub)}.item{border-color:var(--line)}.pill,.item-link{background:#303239;color:var(--ink)}.pill.blue{background:var(--pale);color:var(--blue)}.pill.amber,.note{background:#30271b;color:#f3ca83;border-color:#6a5438}.note strong{color:#ffe0a7}.proof{background:#25272b}.proof .btn{color:var(--ink)}.cta button{color:var(--ink)}}
+
+/* The proof panel inherits white text; explicitly contrast its light button. */
+.proof .btn{background:#f5f5f7;color:#171719;border-color:#f5f5f7}.proof .btn:hover{background:#e5e5ea;color:#171719}
 </style>
 <link rel="canonical" href="https://aipmandy.github.io/FreeFound/">
 <meta property="og:url" content="https://aipmandy.github.io/FreeFound/">
