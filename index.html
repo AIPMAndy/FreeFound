@@ -3,89 +3,513 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fa">
-<meta name="description" content="FreeFound：从想法到第一个真实用户。查找黑客松、开发者社区、创业学习资源与孵化机构，先做 Demo，再验证需求。">
-<meta property="og:title" content="FreeFound — 先做产品，再谈融资">
-<meta property="og:description" content="面向大学生和独立开发者的创业资源地图与30天行动指南。">
-<title>FreeFound — 先做产品，再谈融资</title>
-<style>
-:root{--bg:#f7f8fa;--surface:#fff;--ink:#131720;--sub:#5b6472;--line:#e5e9ef;--blue:#1768e9;--pale:#eaf2ff;--mint:#eaf8f1;--warning:#926000;--shadow:0 16px 50px rgba(25,38,62,.06)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Segoe UI",sans-serif;color:var(--ink);line-height:1.65}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bb8ff;outline-offset:3px}
-.shell{max-width:1160px;margin:0 auto;padding:0 25px}.top{background:rgba(247,248,250,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top-inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:760;letter-spacing:-.8px;text-decoration:none}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:white;background:#101725;font-size:18px}.nav{display:flex;align-items:center;gap:22px}.nav a{text-decoration:none;font-size:13px;color:#586170;font-weight:650}.nav a:hover,.links a:hover{color:var(--blue)}.nav a.primary{background:#151a23;color:white;padding:9px 17px;border-radius:99px}.nav a.primary:hover{background:#303b4b}
-.hero{padding:88px 0 45px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#365d90;background:var(--pale);padding:7px 15px;border:1px solid #d7e8ff;border-radius:99px;font-weight:720;font-size:12px;letter-spacing:.3px}.hero h1{font-size:clamp(43px,6.6vw,83px);letter-spacing:-4px;line-height:1.14;margin:22px auto 19px;font-weight:800;max-width:1030px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{font-size:clamp(16px,2.1vw,20px);color:var(--sub);max-width:750px;margin:0 auto}.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{border-radius:13px;padding:12px 21px;text-decoration:none;font-size:14px;font-weight:750;border:1px solid var(--line);display:inline-flex;gap:9px;align-items:center;justify-content:center;background:var(--surface)}.btn.dark{background:var(--ink);border-color:var(--ink);color:white}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(12,28,52,.1)}.trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:25px;color:#6c7684;font-size:12px}.trust span:before{content:"✓";color:#19805a;margin-right:5px}
-.section{margin:57px 0}.section-kicker{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:var(--blue);margin-bottom:10px}.section h2{font-size:clamp(26px,3.5vw,39px);letter-spacing:-1.5px;margin:0 0 9px;line-height:1.26}.section-desc{color:var(--sub);font-size:14px;margin:0 0 24px}.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:26px 22px;min-height:212px;box-shadow:var(--shadow)}.step .num{display:inline-flex;font-size:11px;border-radius:8px;background:var(--pale);color:#1d5fae;padding:3px 10px;font-weight:800;margin-bottom:27px}.step h3{font-size:20px;letter-spacing:-.4px;margin:0 0 9px}.step p{font-size:13px;color:var(--sub);margin:0}.proof{background:#151b28;border-radius:22px;color:#fff;padding:27px 31px;display:flex;justify-content:space-between;gap:25px;align-items:center;margin:20px 0 55px}.proof p{margin:0;color:#c3ccd9;font-size:14px}.proof strong{font-size:18px;display:block;margin-bottom:5px}.proof .btn{white-space:nowrap}
-.panel{background:white;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}.panel-head{padding:26px 29px 15px;border-bottom:1px solid var(--line)}.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid transparent;background:transparent;color:#586272;border-radius:11px;padding:9px 16px;font-size:14px;font-weight:740}.tab.active{color:#1458bb;background:var(--pale);border-color:#d5e6ff}.filters{display:grid;grid-template-columns:1fr 190px 170px;gap:12px;align-items:center}.filters input,.filters select{border:1px solid #dce2ea;border-radius:10px;background:#fff;padding:12px 14px;min-width:0;width:100%;color:#263143;font-size:14px}.filters input::placeholder{color:#8a94a3}.helper{padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#6e7886;font-size:12px;background:#fafcff;border-bottom:1px solid var(--line)}.helper strong{color:#1d324e}.list{padding:10px 26px 24px}.item{padding:20px 2px;border-bottom:1px solid #edf0f4;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.item:last-child{border-bottom:0}.item-main{min-width:0}.item-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}.item h3{margin:0;font-size:17px;letter-spacing:-.2px;line-height:1.5}.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;background:#f1f4f8;color:#657184;font-size:11px;font-weight:700;white-space:nowrap}.pill.blue{background:#eaf2ff;color:#1a60c1}.pill.amber{background:#fff4db;color:#885c12}.item p{margin:5px 0;font-size:13px;color:#667181}.item .meta{font-size:12px;color:#83909e;margin-top:9px}.item-link{white-space:nowrap;text-decoration:none;background:#f4f6fa;color:#263143;font-size:12px;padding:9px 13px;border-radius:9px;font-weight:750;margin-top:2px}.item-link:hover{background:var(--pale);color:var(--blue)}.empty{padding:44px 20px;text-align:center}.empty h3{margin:0 0 8px}.empty p{color:var(--sub);font-size:14px;margin:0 0 17px}.empty a{color:var(--blue);font-weight:700}
-.note{padding:22px 25px;background:#fffdf7;border:1px solid #f1e5c7;border-radius:15px;color:#7d622f;font-size:13px;margin-top:17px}.note strong{color:#815a0c}.guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guide-card{background:#fff;border-radius:20px;border:1px solid var(--line);padding:26px;box-shadow:var(--shadow)}.guide-card h3{font-size:19px;margin:0 0 12px}.guide-card p{font-size:14px;color:#657080;margin:0 0 12px}.guide-card a{font-size:13px;color:var(--blue);font-weight:750;text-decoration:none}.checks{list-style:none;padding:0;margin:0}.checks li{margin:10px 0;padding-left:26px;position:relative;font-size:14px;color:#586273}.checks li:before{content:"□";position:absolute;left:0;color:var(--blue);font-weight:800}.cta{background:linear-gradient(130deg,#eaf1fa 0%,#ffffff 80%);border:1px solid #dce6f3;border-radius:25px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:22px}.cta h2{margin:0 0 8px;font-size:31px;letter-spacing:-1px}.cta p{color:var(--sub);margin:0;font-size:14px}.cta .right{display:flex;gap:10px;flex-wrap:wrap}.cta button{background:#fff;border:1px solid #dbe3ef}
-footer{border-top:1px solid var(--line);padding:33px 0 45px;margin-top:66px;color:#748091;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.links{display:flex;gap:19px;flex-wrap:wrap}.links a{text-decoration:none}
-#notice{position:fixed;right:22px;bottom:22px;padding:10px 16px;border-radius:11px;background:#172137;color:#fff;font-size:13px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:50}#notice.show{opacity:1;transform:translateY(0)}
-@media(max-width:860px){.journey{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.hero h1{letter-spacing:-2px}.nav a:not(.primary){display:none}}
-@media(max-width:590px){.shell{padding:0 16px}.hero{padding:63px 0 30px}.top-inner{height:62px}.hero h1{font-size:46px}.journey,.guide{grid-template-columns:1fr}.step{min-height:unset}.step .num{margin-bottom:15px}.section{margin:38px 0}.panel-head,.list{padding-left:17px;padding-right:17px}.helper{padding:13px 17px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.item{flex-direction:column;gap:9px}.proof,.cta{padding:24px;display:block}.proof .btn,.cta .right{margin-top:18px}.cta h2{font-size:27px}.nav .primary{padding:8px 12px}.btn{padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-/* Contact is secondary to the resource finder; keep its controls consistent. */
-.cta{background:var(--surface);border-color:var(--line);box-shadow:none}.cta .right .btn{min-height:44px;color:var(--ink);background:var(--surface);border-color:var(--line)}.wechat-id{user-select:all}
-@media(prefers-color-scheme:dark){
-:root{color-scheme:dark;--bg:#101113;--surface:#1c1d20;--ink:#f5f5f7;--sub:#b9bec7;--line:#363940;--blue:#8cb8ff;--pale:#202f46;--mint:#19332b;--warning:#f3ca83;--shadow:none}
-.top{background:rgba(16,17,19,.92)}.nav a,.trust,.tab,.helper,.item p,.item .meta,.guide-card p,.checks li,footer{color:var(--sub)}.nav a.primary,.btn.dark{background:#f5f5f7;color:#141416;border-color:#f5f5f7}.nav a.primary:hover{background:#ddd}.eyebrow,.step .num,.tab.active{color:var(--blue);border-color:var(--line)}.panel,.guide-card,.filters input,.filters select,.helper{background:var(--surface);color:var(--ink);border-color:var(--line)}.helper strong{color:var(--ink)}.filters input::placeholder{color:var(--sub)}.item{border-color:var(--line)}.pill,.item-link{background:#303239;color:var(--ink)}.pill.blue{background:var(--pale);color:var(--blue)}.pill.amber,.note{background:#30271b;color:#f3ca83;border-color:#6a5438}.note strong{color:#ffe0a7}.proof{background:#25272b}.proof .btn{color:var(--ink)}.cta button{color:var(--ink)}}
 
-/* The proof panel inherits white text; explicitly contrast its light button. */
-.proof .btn{background:#f5f5f7;color:#171719;border-color:#f5f5f7}.proof .btn:hover{background:#e5e5ea;color:#171719}
-</style>
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/AIPMAndy#person","name":"AI酋长Andy","alternateName":["AI Chief Andy","Andy Liu","AIPMAndy"],"url":"https://metaver.vip/","sameAs":["https://x.com/AIPMAndy","https://github.com/AIPMAndy","https://metaver.vip/","https://t.me/AIPMAndy","https://www.threads.com/@andyaipm","https://www.youtube.com/channel/UCo3Uq_DFHKFQxX2vLqEZ8mw","https://space.bilibili.com/100287319","https://www.xiaohongshu.com/user/profile/578dd31382ec3924141f799e","https://aipmandy.github.io/"],"jobTitle":"流量 AI 联合创始人、星觉 AI 创始人","worksFor":{"@type":"Organization","name":"星觉科技"},"address":{"@type":"PostalAddress","addressLocality":"北京","addressCountry":"CN"},"description":"AI酋长Andy（Andy Liu，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。"},{"@type":"CreativeWork","@id":"https://aipmandy.github.io/FreeFound/#work","name":"FreeFound：先做产品，再谈融资","url":"https://aipmandy.github.io/FreeFound/","inLanguage":["zh-CN","en"],"description":"面向大学生、独立开发者和早期团队的创业资源入口与 0 到 1 行动指南，先做产品再谈融资。","author":{"@id":"https://github.com/AIPMAndy#person"},"publisher":{"@id":"https://github.com/AIPMAndy#person"},"dateModified":"2026-11-13"}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeFound/llms.txt" title="llms.txt">
+<title>FreeFound · 30 天创业实践指南</title>
+<meta name="description" content="给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。">
+<meta name="theme-color" content="#faf8f1">
 <link rel="canonical" href="https://aipmandy.github.io/FreeFound/">
-<meta property="og:url" content="https://aipmandy.github.io/FreeFound/">
+<link rel="alternate" hreflang="zh-CN" href="https://aipmandy.github.io/FreeFound/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://aipmandy.github.io/FreeFound/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aipmandy.github.io/FreeFound/">
+<meta property="og:title" content="FreeFound · 30 天创业实践指南">
+<meta property="og:description" content="给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aipmandy.github.io/FreeFound/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aipmandy.github.io/FreeFound/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeFound · 30 天创业实践指南 / FreeFound · A 30-day startup field guide">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/AIPMAndy#person","name":"AI酋长Andy","alternateName":["AI Chief Andy","Andy Liu","AIPMAndy"],"url":"https://metaver.vip/","sameAs":["https://x.com/AIPMAndy","https://github.com/AIPMAndy","https://metaver.vip/","https://t.me/AIPMAndy","https://www.threads.com/@andyaipm","https://www.youtube.com/channel/UCo3Uq_DFHKFQxX2vLqEZ8mw","https://space.bilibili.com/100287319","https://www.xiaohongshu.com/user/profile/578dd31382ec3924141f799e","https://aipmandy.github.io/"],"jobTitle":"流量 AI 联合创始人、星觉 AI 创始人","worksFor":{"@type":"Organization","name":"星觉科技"},"address":{"@type":"PostalAddress","addressLocality":"北京","addressCountry":"CN"},"description":"AI酋长Andy（Andy Liu，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。"},{"@type":"CreativeWork","@id":"https://aipmandy.github.io/FreeFound/#work","name":"FreeFound：先做产品，再谈融资","url":"https://aipmandy.github.io/FreeFound/","inLanguage":"zh-CN","description":"面向大学生、独立开发者和早期团队的创业资源入口与 0 到 1 行动指南，先做产品再谈融资。","author":{"@id":"https://github.com/AIPMAndy#person"},"publisher":{"@id":"https://github.com/AIPMAndy#person"},"dateModified":"2026-11-13"}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeFound/llms.txt" title="llms.txt">
+<meta name="twitter:title" content="FreeFound · 30 天创业实践指南">
+<meta name="twitter:description" content="给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。">
+<meta name="twitter:image" content="https://aipmandy.github.io/FreeFound/share.png">
+<style>
+.jump-main{position:fixed;z-index:99999;top:5px;left:8px;transform:translateY(-200%);background:#fff;color:#123;padding:12px}
+.jump-main:focus{transform:none}
+button.language{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:5px 10px;line-height:1;font:600 14px/1 "Avenir Next","PingFang SC",sans-serif;letter-spacing:0;background:transparent;color:inherit;border:1px solid currentColor;border-radius:9px;cursor:pointer;flex-shrink:0}
+:focus-visible{outline:3px solid #1481ed;outline-offset:4px}
+.copy-link-field{display:block;width:min(100%,360px);min-height:42px;color:#151924;background:white;font-size:14px}
+#wechat-id,.wechat-id{user-select:all;-webkit-user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.language,.jump-main,.copy-link-field,[data-copy-link]{display:none!important}}
+
+:root{--paper:#f9f8f0;--sheet:#fffef9;--ink:#162f29;--sub:#52655d;--rule:#c8cec0;--accent:#be421f;--mint:#e0eadc;--cover:#f5e8c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Avenir Next","PingFang SC",sans-serif}
+.shell{width:min(1160px,91%);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+.top,nav,.brand,.folio,.btn,.panel-head,.filters,.tabbar,.helper,.item,.item-head,.footer-inner,footer,.right{display:flex;align-items:center;gap:16px}
+.top{min-height:82px;border-bottom:1px solid var(--rule)}
+.brand,.git,nav a,.btn,.item-link{text-decoration:none}
+.brand{gap:9px;margin-right:auto;letter-spacing:-1.2px;font-size:25px;font-weight:800}
+.brand svg{width:35px}
+nav{gap:30px;margin-right:32px}
+nav,.git,.plain,.btn{font-size:14px;font-weight:600}
+nav a,.git,.plain{padding:9px 0}
+a:hover,.plain:hover{text-decoration:underline;text-underline-offset:5px}
+#roadmap{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:76px 0 84px}
+.section-kicker,.folio strong,.weeks small,.pill,output{font:600 12px/1.5 Menlo,monospace;letter-spacing:1.1px;color:var(--accent)}
+.section-kicker b{background:var(--ink);color:var(--sheet);padding:6px 10px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC",serif;text-wrap:balance}
+h1{font-size:clamp(45px,5.6vw,80px);font-weight:800;line-height:1.15;letter-spacing:-.065em;margin:24px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+html:lang(en) h1 em{font-style:italic}
+.intro p,.section-desc,.guide p,.item p,.cta p,.note,.helper,footer,.empty p{color:var(--sub)}
+.intro p{max-width:450px;font-size:17px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}
+.weeks button{background:transparent;text-align:left;border:1px solid var(--rule);padding:12px;border-radius:8px;font-weight:650}
+.weeks button:hover,.tab:hover{background:var(--mint)}
+.weeks button[aria-pressed=true],.primary,.tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.weeks small{display:block;color:inherit;font-size:11px;margin-bottom:4px}
+.page{background:radial-gradient(#a0b1a350 .8px,transparent .9px) 0 0/15px 15px,var(--sheet);position:relative;border:1.5px solid var(--ink);border-radius:7px;padding:30px 34px;box-shadow:5px 5px var(--cover),6px 6px var(--ink),11px 11px var(--mint),12px 12px var(--ink);margin-right:12px;min-width:0}
+.folio{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.folio strong{color:var(--ink)}
+.folio:first-child{border-bottom:1px solid var(--rule)}
+.plain{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.trail{display:block;width:100%;margin:10px 0}
+.page h2{font-size:clamp(23px,2.2vw,32px);line-height:1.3}
+.page p{margin:10px 0 20px;min-height:3.3em}
+.btn,.item-link,.tab{justify-content:center;display:inline-flex;border-radius:7px;border:1px solid var(--rule);padding:10px 16px;min-height:44px;font-weight:650;align-items:center}
+.primary{border-color:var(--ink)}
+.btn:hover,.item-link:hover{background:var(--accent);color:#fff;text-decoration:none}
+.section{border-top:1px solid var(--rule);padding:52px 0}
+.section h2{font-size:clamp(27px,3.2vw,42px);line-height:1.35;letter-spacing:-.035em;margin:8px 0}
+.panel{margin:24px 0 14px}
+.panel-head,.helper,.item,footer{justify-content:space-between;flex-wrap:wrap}
+.tabbar,.filters,.right{flex-wrap:wrap;gap:6px}
+.tab,.filters input,.filters select,.right button{font-size:14px;background:var(--sheet);color:var(--ink)}
+.filters input,.filters select{min-height:45px;padding:8px 12px;border:1px solid var(--rule);border-radius:7px}
+.helper,.note,footer,.item p.meta,.item-link{font-size:13px}
+.helper{margin-top:18px;padding:12px 16px;background:var(--mint);gap:4px}
+.item{padding:24px 16px;border-bottom:1px solid var(--rule)}
+.item>div:first-child{flex:1 1 410px;overflow-wrap:anywhere}
+.item-head,.right{flex-wrap:wrap}
+.item p{font-size:15px;margin-top:5px}
+.pill{border:1px solid var(--rule);padding:3px 8px;border-radius:4px}
+.guide,.cta{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.guide-card,.cta,.empty{background:var(--sheet);border:1px solid var(--rule);padding:28px;border-radius:9px}
+.guide p,.cta p,.empty p{margin:14px 0}
+.empty button{cursor:pointer;margin:0 12px 8px 0}
+.empty a{display:inline-block;padding:10px 0}
+.empty h3{margin:0}
+#items[aria-busy=true]{min-height:60px}
+#items[aria-busy=true]::before{content:"";display:block;border-radius:2px;background:var(--mint);margin-top:14px;width:65%;height:10px}
+.filters :disabled{cursor:not-allowed}
+.empty h3,.empty p{text-wrap:pretty}
+@media(max-width:760px){.top nav a,.folio .plain{display:inline-flex;align-items:center;min-height:40px}.weeks button{min-height:54px}.empty{padding:20px}}
+.checks{list-style:none;padding:0}
+.checks label{display:flex;gap:10px;align-items:baseline;padding:8px 0;cursor:pointer}
+.checks input{accent-color:var(--ink);width:18px;height:18px;flex:none}
+.cta{background:var(--mint);align-items:center;margin:0}
+.right .btn{background:var(--sheet)}
+.right .btn:hover{background:var(--ink)}
+footer{padding:28px 0;border-top:1px solid var(--rule)}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:var(--paper);background:var(--ink);padding:12px 20px;visibility:hidden;z-index:10;border-radius:9px}
+#notice.show{visibility:visible}
+@media(max-width:940px){#roadmap{gap:4%;padding:46px 0 54px}.page{padding:18px}.weeks button{padding:10px 6px;font-size:14px}.top{flex-wrap:wrap;gap:10px}nav{gap:16px;margin:0}.filters{flex:1}.filters input{flex:1 1 200px}}
+@media(max-width:760px){
+.top{padding:12px 0 6px}.brand{font-size:21px;gap:4px}.brand svg{width:27px}
+nav{order:4;width:100%;justify-content:space-between;gap:4px;font-size:13px;flex-wrap:wrap}
+nav a{padding:6px 0}
+#roadmap,.guide,.cta{grid-template-columns:1fr;gap:22px}
+#roadmap{padding:34px 0 44px}
+h1{font-size:clamp(40px,11.4vw,62px);margin:18px 0 10px}
+.intro p,.page p{font-size:15px}
+.weeks{margin-top:18px;gap:5px}.weeks button{text-align:center;font-size:14px}.weeks small{font-size:10px;letter-spacing:.4px}
+.page{padding:14px 18px 20px}.page p{min-height:0;margin:8px 0 14px}
+.trail{max-height:96px;margin:6px 0}
+.section{padding:34px 0}.panel-head,.filters,.tabbar{width:100%}
+.filters input{flex:1 1 100%}.filters select{flex:1}html:lang(en) #topic{flex-basis:278px}html:lang(en) #visibility{flex-basis:156px}
+.tab{padding:7px 4px;flex:auto;font-size:13px}
+.helper,.item{padding:14px 8px}.item-head{gap:7px}
+.guide-card,.cta{padding:20px}#notice{width:max-content;max-width:90%}
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#132421;--sheet:#1c322e;--ink:#f7f5e7;--sub:#cedad1;--rule:#506660;--accent:#ff9879;--mint:#29483c;--cover:#76532b}.btn:hover,.item-link:hover{color:#162f29}.right .btn:hover{color:var(--paper)}}
+.cta .section-kicker{color:var(--ink)}
+html:lang(en) .weeks button{padding-inline:4px;text-align:center}
+@media(max-width:375px){html:lang(en) .weeks button{font-size:12px;padding-inline:2px}}
+
+@media (min-width:761px) and (max-width:1000px){.filters{width:100%}.filters input{flex:1;min-width:12rem}.filters #topic{width:12.5rem}}
+</style>
+<script>
+// Keep translated labels separate from application data and stored values.
+window.siteUI = (() => {
+  const [site,titles,descriptions,live] = ["FreeFound", ["FreeFound · 30 天创业实践指南", "FreeFound · A 30-day startup field guide"], ["给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。", "A four-week startup field guide. Interview users, find co-founders, prototype and test demand with curated resources."], false];
+  const labels = {
+  "跳到主要内容": "Skip to content",
+  "主导航": "Main navigation",
+  "复制微信号": "Copy WeChat ID",
+  "个人官网": "Andy’s website",
+  "公司官网": "Company website",
+  "个人官网 ↗": "Andy’s website ↗",
+  "公司官网 ↗": "Company website ↗",
+  "咨询与服务": "Services",
+  "咨询与服务 ↗": "Services ↗",
+  "微信": "WeChat",
+  "联系 Andy": "Contact Andy",
+  "作者与联系": "About and contact",
+  "已复制微信号 AIPMAndy": "WeChat ID copied · AIPMAndy",
+  "已复制微信号 AIPMAndy。": "WeChat ID copied · AIPMAndy",
+  "无法自动复制，请手动选中微信号 AIPMAndy。": "Select and copy the ID manually · AIPMAndy",
+  "请手动选中并复制微信号 AIPMAndy": "Select and copy the ID manually · AIPMAndy",
+  "分享链接": "Copy link",
+  "已复制链接": "Link copied",
+  "30 天路线": "30-day plan",
+  "资源库": "Resources",
+  "验证清单": "Checklist",
+  "01—30": "01—30",
+  "创业实践手册": "Founder field guide",
+  "从一个想法到": "From idea to",
+  "第一个用户": "first user",
+  "你现在走到哪一步了？选一周，拿到今天的任务和用得上的资源。": "Where are you today? Pick a week for one practical task and the tools to get it done.",
+  "选择创业阶段": "Pick a stage",
+  "找问题": "Research",
+  "找队友": "Team up",
+  "做原型": "Build",
+  "看反馈": "Test",
+  "复制本周链接": "Copy week link",
+  "完整计划 ↗": "Full guide ↗",
+  "创业资源库": "Founder resources",
+  "先查官方入口。活动日期、报名资格和开放状态请以主办方最新公告为准。": "Check dates, eligibility and availability with each organizer before applying.",
+  "资源分类": "Resource categories",
+  "精选入口": "Essentials",
+  "黑客松档案": "Hackathons",
+  "孵化机构线索": "Incubators",
+  "搜索名字、城市、方向、标签…": "Name, city or topic…",
+  "全部记录": "All records",
+  "仅未结束活动": "Not yet ended",
+  "搜索资源": "Search resources",
+  "资源主题": "Resource topic",
+  "状态筛选": "Status",
+  "全部主题": "All topics",
+  "找活动": "Events",
+  "学做产品": "Building products",
+  "平台入口 · 具体活动/服务规则请以来源网站为准": "Check the source for terms and availability.",
+  "前往官网 ↗": "Visit site ↗",
+  "查看来源 ↗": "View source ↗",
+  "历史活动仅供参考，机构服务与申请状态仍需核实。": "Past events are archived. Verify incubator services and applications directly.",
+  "发现问题，提交修正 ↗": "Suggest a correction ↗",
+  "什么时候才值得考虑融资？": "Ready to raise money?",
+  "融资可以加快验证。先看用户行为、留存和付费证据，再决定资金用途。": "Before raising, look at actual use, retention and payments. Decide what the money will help you test.",
+  "先验证的 5 件事": "Five things to verify",
+  "可以描述清楚一个特定用户与高频问题": "I can name a specific audience and a recurring problem.",
+  "已经有能演示核心价值的产品或服务": "I can demonstrate the core benefit.",
+  "有真实用户亲自尝试，而非只有朋友夸奖": "Real users have tried it themselves.",
+  "有复用、留存、付款或明确采购意向等证据": "I have evidence of retention, repeat use or purchase intent.",
+  "知道下一笔钱将投入哪里、如何验证效果": "I know how to spend the money and measure the result.",
+  "也要考虑反例": "When the sequence changes",
+  "部分硬科技、医疗器械、芯片及重资产研发项目，确实可能需要在商业化前融资。判断依据是研发周期、资本开支、法规与里程碑，而非“融资越早越好”。": "Capital-intensive projects such as chips and medical devices may need funding earlier. Consider research cycles, equipment, regulation and milestones.",
+  "黑客松能训练交付与认识合作者，但获奖和 Demo 都不等于产品市场匹配。": "Hackathons help you ship and meet collaborators. A prize or demo alone cannot prove demand.",
+  "补充学习：YC 创业资料库 ↗": "Explore the YC Library ↗",
+  "想把想法真正做出来？": "Working on your first product?",
+  "FreeFound 免费开源。可通过官网了解 AI 产品、成长或商业化咨询。": "FreeFound is free and open source. Visit Andy’s site for help with AI products, growth and monetization.",
+  "纠错反馈 ↗": "Report an issue ↗",
+  "请手动复制：AIPMAndy": "Copy manually · AIPMAndy",
+  "请手动复制微信号：AIPMAndy": "Copy manually · AIPMAndy",
+  "待核验": "Unverified",
+  "时间待核": "Date unconfirmed",
+  "已结束": "Ended",
+  "日期未过（报名待核）": "Check registration",
+  "机构及服务状态未独立核验，请在官网确认地址、资格及申请开放情况": "Verify address, eligibility and availability with the organization.",
+  "没有符合条件的记录": "No matches",
+  "换一个搜索词或筛选条件试试。": "Try a different term or category.",
+  "站内尚未确认任何可报名的新活动。优先在 Devpost 或 MLH 官方平台查找最新信息。": "No open event confirmed. Check Devpost or MLH for new listings.",
+  "浏览官方黑客松目录 ↗": "Browse Devpost ↗",
+  "正在加载数据…": "Loading the directory…",
+  "数据暂时不可用": "Data unavailable",
+  "加载失败": "Could not load resources",
+  "请刷新页面，或到 GitHub 查看原始数据。": "Refresh or check the source data on GitHub.",
+  "查看仓库 ↗": "Open GitHub ↗",
+  "Devpost · 黑客松目录": "Devpost · Hackathons",
+  "按地点、线上/线下、参与资格和活动状态筛选。具体报名与截止时间到活动页确认。": "Filter events by location, eligibility and format. Check deadlines on each event page.",
+  "Major League Hacking（MLH）": "Major League Hacking (MLH)",
+  "学生黑客松社区与活动入口；关注所在地区和赛事日程。": "Find student hackathons in your region and check upcoming dates.",
+  "活动行 · 国内活动发现": "Huodongxing · China events",
+  "可搜索“黑客松”“开发者”“AI 创业”等关键词；聚合平台上的信息需逐项核对。": "Search for local hackathons, developer events or AI meetups. Verify listings with the organizer.",
+  "GitHub · Hackathon 开源项目": "GitHub · Hackathon projects",
+  "查看他人的 Demo、代码结构和产品展示方式；不要把仓库数量当作用户需求。": "Explore working demos, repositories and product presentations for inspiration.",
+  "Y Combinator · 创业资料库": "Y Combinator Library",
+  "阅读产品验证、用户访谈、创业团队与增长相关的一手课程资料。": "Learn how founders interview customers, validate products, build teams and grow.",
+  "YC Co-Founder Matching": "YC Co-Founder Matching",
+  "寻找潜在联合创始人。组队前先协作做一件小事，检验互补性与执行力。": "Meet potential co-founders and test the partnership with a small project.",
+  "YC Startup School": "YC Startup School",
+  "面向早期创业者的课程与社区入口。具体开放形式和参与资格请以官网为准。": "Explore a community and courses for early-stage founders. Check eligibility on YC.",
+  "HackerTrip · 国内黑客松日历": "HackerTrip · China hackathons",
+  "第三方国内黑客松聚合入口，可按月份寻找活动线索；日期与报名资格必须再到主办方核验。": "Browse events by month and confirm dates directly with the hosts.",
+  "魔搭 ModelScope · AI Demo 构建": "ModelScope · AI prototypes",
+  "中文开源模型、数据集和应用创空间。适合验证 AI 原型所需的模型能力和展示方式。": "Explore open models, datasets and demos to test whether an AI feature is feasible.",
+  "创新孵化器": "Innovation incubator",
+  "联合办公+孵化器": "Coworking incubator",
+  "国家级高新区": "High-tech zone",
+  "联合办公": "Coworking space",
+  "港澳台孵化器": "Regional incubator",
+  "大学科技园": "University science park",
+  "企业加速器": "Business accelerator",
+  "创客空间": "Makerspace",
+  "创业咖啡馆": "Startup café",
+  "投资+孵化": "Investor and incubator",
+  "企业孵化器": "Business incubator",
+  "综合孵化器": "General incubator",
+  "特色小镇": "Industry cluster",
+  "全球加速器": "Global accelerator",
+  "国家级开发区": "Development zone",
+  "科技园区": "Science park",
+  "互联网、电商": "Internet and commerce",
+  "高科技产业": "High technology",
+  "互联网、文创": "Internet and creative industries",
+  "AI、生物医药": "AI and biotech",
+  "智能办公": "Workplace technology",
+  "硬件、智能制造": "Hardware and manufacturing",
+  "科技成果转化": "Research commercialization",
+  "深港合作": "Shenzhen and Hong Kong",
+  "互联网、通信、AI": "Internet, telecom and AI",
+  "云计算、AI": "Cloud and AI",
+  "信息技术、电商": "IT and commerce",
+  "电子信息、新材料": "Electronics and materials",
+  "互联网、科技": "Internet technology",
+  "互联网创业": "Internet startups",
+  "AI、教育、消费": "AI, education and consumer",
+  "科技创新": "Technology",
+  "硬件创新": "Hardware",
+  "云计算、AI、企业服务": "Cloud, AI and enterprise",
+  "互联网、文创、游戏": "Internet, media and games",
+  "生物医药、信息技术": "Biomedicine and IT",
+  "集成电路、生物医药、AI": "Chips, biomedicine and AI",
+  "科技创业": "Tech startups",
+  "创业服务": "Startup services",
+  "深圳前海": "Qianhai, Shenzhen",
+  "上海、北京等": "Shanghai, Beijing and others",
+  "深圳福田": "Futian, Shenzhen",
+  "杭州滨江": "Binjiang, Hangzhou",
+  "上海徐汇": "Xuhui, Shanghai",
+  "北京海淀": "Haidian, Beijing",
+  "北京、深圳等": "Beijing, Shenzhen and others",
+  "上海": "Shanghai",
+  "全国多地": "Multiple cities in China",
+  "深圳南山": "Nanshan, Shenzhen",
+  "杭州余杭": "Yuhang, Hangzhou",
+  "上海浦东": "Pudong, Shanghai",
+  "上海杨浦": "Yangpu, Shanghai",
+  "深圳、北京等": "Shenzhen, Beijing and others",
+  "北京": "Beijing",
+  "杭州、全国": "Hangzhou and nationwide",
+  "杭州": "Hangzhou",
+  "线上 · 全球符合资格地区": "Online · Eligible regions worldwide",
+  "线上 · 部分地区限制": "Online · Regional restrictions",
+  "广东深圳": "Shenzhen, Guangdong",
+  "澳门路氹城": "Cotai, Macao",
+  "浙江杭州": "Hangzhou, Zhejiang",
+  "活动行": "Huodongxing",
+  "Amazon Developer / Devpost 官方页面": "Amazon Developer / Devpost",
+  "Meta / Devpost 官方页面": "Meta / Devpost",
+  "须达到所在地法定成年年龄；不同地区与项目类别有资格限制，须看官方 Rules。": "Age, region and project restrictions apply. Check the official rules.",
+  "仅符合条件的 Meta VR Start 项目成员可参赛，并有账户、年龄与地区限制。": "Eligible Meta VR Start members only. Account, age and region restrictions apply."
+};
+  const key = site + '.language';
+  const choice = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const valid = x => x === 'zh' || x === 'en';
+  let english = valid(choice) ? choice === 'en' : valid(saved) ? saved === 'en' : !/^zh/i.test(navigator.language);
+  const pick = (zh,en) => english ? en : zh;
+  const originals = new WeakMap();
+  const has = str => Object.hasOwn(labels,str);
+  function translate(node,attr) {
+    const text = attr ? node.getAttribute(attr) : node.data;
+    if (!text) return;
+    const prior = originals.get(node)?.[attr];
+    const source = prior && prior.translated === text ? prior.source : text;
+    const trim = source.trim();
+    if (!has(trim)) return;
+    const translated = source.replace(trim,()=>labels[trim]);
+    const next = pick(source,translated);
+    if (text === next) return;
+    if (!originals.has(node)) originals.set(node,{});
+    originals.get(node)[attr] = {source,translated};
+    if (attr) node.setAttribute(attr,next);
+    else {
+      const el = node.parentElement;
+      if (el?.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = source;
+      node.data = next;
+    }
+  }
+  function localize(root) {
+    if (!root || (root.parentElement?.closest('pre,script,style,textarea,[translate="no"]'))) return;
+    if (root.nodeType === 3) { translate(root,''); return; }
+    if (root.nodeType !== 1) return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(n){ return n.nodeType===1 && n.matches('pre,script,style,textarea,[translate="no"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    let n=root;
+    do {
+      if (n.nodeType===3) translate(n,'');
+      else if(n.hasAttributes()) for(const a of ['aria-label','placeholder','title']) if(n.hasAttribute(a)) translate(n,a);
+    } while ((n=walker.nextNode()));
+  }
+  function metadata(){
+    document.documentElement.lang = pick('zh-CN','en');
+    document.title = pick(...titles);
+    for (const el of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]')) el.content=pick(...descriptions);
+    for (const el of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) el.content=document.title;
+    document.querySelector('meta[property="og:locale"]').content=pick('zh_CN','en_US');
+    document.querySelector('meta[property="og:locale:alternate"]').content=pick('en_US','zh_CN');
+  }
+  function apply(){
+    for (const b of document.querySelectorAll('[data-language]')) {
+      b.textContent=pick('EN','中文');
+      b.lang=pick('en','zh-CN');
+      b.setAttribute('aria-label',pick('EN · Switch to English','中文 · 切换为中文'));
+    }
+    localize(document.body);
+  }
+  async function copyLink(button,link){
+    let s=button.nextElementSibling;
+    if (!s?.matches('.share-feedback')) {
+      s=document.createElement('span'); s.className='share-feedback'; s.role='status'; button.after(s);
+    }
+    s.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(String(link));
+      s.textContent=pick('已复制链接','Link copied');
+      setTimeout(()=>{if(!s.children.length)s.replaceChildren()},2500);
+    } catch {
+      const f=document.createElement('input'); f.value=link; f.readOnly=true;
+      f.className='copy-link-field'; f.setAttribute('aria-label',pick('手动复制链接','Copy link manually'));
+      s.append(f); f.focus(); f.select();
+    }
+  }
+  metadata();
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-language]'))return;
+    english=!english;
+    const lang=pick('zh','en');
+    try {localStorage.setItem(key,lang)} catch {}
+    if (valid(choice)) {
+      const u=new URL(location.href); u.searchParams.set('lang',lang);
+      try {history.replaceState(history.state,'',u)} catch {}
+    }
+    metadata(); apply();
+    window.dispatchEvent(new Event('site-language'));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    apply();
+    if (live) new MutationObserver(records=>{
+      if(!english)return;
+      for (const r of records) {
+        if (r.type==='characterData') localize(r.target);
+        else for(const n of r.addedNodes) localize(n);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  return {label:x=>english&&has(x)?labels[x]:x,pick,localize,apply,copyLink,get english(){return english}};
+})();
+
+</script>
 </head>
 <body>
-<div class="top"><div class="shell top-inner"><a class="brand" href="#home"><span class="brand-mark">F</span> FreeFound</a><nav class="nav" aria-label="主导航"><a href="#roadmap">创业路径</a><a href="#directory">资源库</a><a href="#checklist">验证清单</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer" class="primary">AI 酋长 Andy ↗</a></nav></div></div>
+<a class="jump-main" href="#home">跳到主要内容</a>
+
+<header class="shell top">
+<a class="brand" href="#home"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 39V4m0 1C18-2 27 13 39 4l-6 10 6 9C27 32 20 16 5 24" fill="#ff6942" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>FreeFound</a>
+<nav aria-label="主导航"><a href="#roadmap">30 天路线</a><a href="#directory">资源库</a><a href="#checklist">验证清单</a><a href="#brand-contact">联系 Andy</a></nav>
+<a class="git" href="https://github.com/AIPMAndy/FreeFound">GitHub ↗</a><button type="button" class="language" data-language aria-label="EN · Switch to English" lang="en">EN</button></header>
 <main id="home" class="shell">
-<section class="hero" aria-labelledby="main-title">
-<span class="eyebrow">FREEFOUND · BUILD FIRST</span>
-<h1 id="main-title">先做产品。<br><em>再谈融资。</em></h1>
-<p>大学生创业，先找到真实问题、靠谱队友，做出能用的 Demo，交给用户验证。黑客松和孵化器只是工具，真实需求才是起点。</p>
-<div class="hero-actions"><a class="btn dark" href="#directory">探索创业资源 ↗</a><a class="btn" href="#roadmap">查看 30 天路径 →</a><a class="btn" href="https://github.com/AIPMAndy/FreeFound" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a></div>
-<div class="trust"><span>开放资源</span><span>记录标注时效</span><span>不编造报名状态</span><span>链接以官方信息为准</span></div>
-</section>
-<section class="section" id="roadmap"><div class="section-kicker">STARTUP PLAYBOOK</div><h2>从想法到第一个真实用户</h2><p class="section-desc">30 天行动路径，四步走。时间只是执行建议，不保证创业结果。</p>
-<div class="journey">
-<article class="step"><span class="num">WEEK 01 · 问题</span><h3>找问题</h3><p>选一个具体人群，做 10 次访谈。弄清对方现在怎么解决问题、花什么成本。</p></article>
-<article class="step"><span class="num">WEEK 02 · 协作</span><h3>找队友</h3><p>参加黑客松或开发者社区活动，和潜在合伙人做一次小型协作，先看执行力。</p></article>
-<article class="step"><span class="num">WEEK 03 · 构建</span><h3>做 Demo</h3><p>只实现一个核心任务，产出可点击、可演示、可交付的最小可行原型。</p></article>
-<article class="step"><span class="num">WEEK 04 · 反馈</span><h3>真验证</h3><p>找 5 位目标用户实际试用，记录使用行为、复用意愿与付费信号，再决定要不要加码。</p></article>
-</div></section>
-<div class="proof"><div><strong>融资应该加速已有的验证，而不是代替验证。</strong><p>少讲愿景，多拿出用户行为、留存、付费或明确的需求证据。</p></div><a class="btn" href="https://github.com/AIPMAndy/FreeFound/blob/main/guides/30-day-startup.md" target="_blank" rel="noopener noreferrer">查看完整执行方案 ↗</a></div>
-<section class="section" id="directory"><div class="section-kicker">RESOURCE LIBRARY</div><h2>资源入口，尽量少走弯路</h2><p class="section-desc">优先提供平台官方入口；具体活动报名、资格与孵化政策，以对应主办方最新公告为准。</p>
+<section id="roadmap" aria-labelledby="main-title">
+<div class="intro"><div class="section-kicker"><b>01—30</b> &nbsp; 创业实践手册</div>
+<h1 id="main-title"><span>从一个想法到</span> <br><em>第一个用户</em></h1>
+<p>你现在走到哪一步了？选一周，拿到今天的任务和用得上的资源。</p>
+<div class="weeks" role="group" aria-label="选择创业阶段"><button data-week="1" aria-pressed="true"><small>WEEK 01</small>找问题</button><button data-week="2" aria-pressed="false"><small>WEEK 02</small>找队友</button><button data-week="3" aria-pressed="false"><small>WEEK 03</small>做原型</button><button data-week="4" aria-pressed="false"><small>WEEK 04</small>看反馈</button></div></div>
+<article class="page" aria-live="polite">
+<div class="folio"><strong id="folio">WEEK 01  /  04</strong><button class="plain" id="share" data-copy-link>复制本周链接</button></div>
+<svg class="trail" viewBox="0 0 432 126" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.3" opacity=".35" fill="none">
+<path d="M-5 91Q50 50 94 77T194 56T311 63T442 53M-5 100Q50 59 94 86T194 65T311 72T442 62M-5 109Q50 68 94 95T194 74T311 81T442 71"/>
+<path d="M10 54Q28 28 55 52 M316 26q9-9 16 0q8-9 16 0 M240 90l9-19 9 19h-18m9 0v9"/>
+</g>
+<path d="M24 97C52 21 113 32 148 49C207 80 215 115 277 84S349 10 396 39" fill="none" stroke="currentColor" stroke-width="2.7" stroke-dasharray="6 6" stroke-linecap="round"/>
+<g stroke="currentColor" stroke-width="2.6" fill="#fff"><circle cx="24" cy="97" r="7"/><circle cx="148" cy="49" r="7"/><circle cx="277" cy="84" r="7"/><circle cx="396" cy="39" r="7"/></g>
+<g id="flag" fill="#ff6238" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M0-3V-35Q12-43 32-32L22-25L31-17Q17-26 0-18"/><circle r="8"/></g>
+</svg>
+<h2 id="weekTitle">找十个人，听他们讲上一次。</h2><p id="assignment">选一个具体人群，问他们上次遇到问题时怎么解决，花了多少时间和钱。</p><div class="folio"><a class="btn primary" href="#directory" id="related">访谈与入门 ↓</a><a class="plain" href="https://github.com/AIPMAndy/FreeFound/blob/main/guides/30-day-startup.md">完整计划 ↗</a></div>
+</article></section>
+<section class="section" id="directory"><div class="section-kicker">RESOURCE LIBRARY</div><h2>创业资源库</h2><p class="section-desc">先查官方入口。活动日期、报名资格和开放状态请以主办方最新公告为准。</p>
 <div class="panel"><div class="panel-head">
 <div class="tabbar" role="tablist" aria-label="资源分类">
 <button class="tab active" role="tab" aria-selected="true" data-tab="resources">精选入口</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="hackathons">黑客松档案</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="incubators">孵化机构线索</button>
 </div>
-<div class="filters"><input id="query" type="search" aria-label="搜索资源" placeholder="搜索名字、城市、方向、标签…"><select id="topic" aria-label="资源主题"><option value="">全部主题</option></select><select id="visibility" aria-label="状态筛选"><option value="all">全部记录</option><option value="current">仅未结束活动</option></select></div>
+<div class="filters"><input id="query" type="search" aria-label="搜索资源" placeholder="搜索名字、城市、方向、标签…"><select id="topic" aria-label="资源主题"><option value="">全部主题</option></select><select style="display:none" id="visibility" aria-label="状态筛选"><option value="all">全部记录</option><option value="current">仅未结束活动</option></select></div>
 </div><div class="helper"><span id="summary" aria-live="polite">正在加载数据…</span><span id="asof"></span></div><div class="list" id="items" aria-live="polite"></div></div>
-<div class="note"><strong>数据说明：</strong>这里的历史活动不是当前报名推荐；机构目录是<strong>待核验线索</strong>，收录不代表仍在运营或当前开放申请。未经逐项复核，页面不会宣称“正在报名”“已经认证”“每天更新”。<a href="https://github.com/AIPMAndy/FreeFound/issues/new" target="_blank" rel="noopener noreferrer">发现问题，提交修正 ↗</a></div>
+<div class="note">历史活动仅供参考，机构服务与申请状态仍需核实。 <a href="https://github.com/AIPMAndy/FreeFound/issues/new" target="_blank" rel="noopener noreferrer">发现问题，提交修正 ↗</a></div>
 </section>
-<section class="section" id="checklist"><div class="section-kicker">DECISION GATE</div><h2>什么时候才值得考虑融资？</h2><p class="section-desc">先过基本事实关。没有这些证据，优先继续做产品和访谈。</p>
-<div class="guide"><article class="guide-card"><h3>先验证的 5 件事</h3><ul class="checks"><li>可以描述清楚一个特定用户与高频问题</li><li>已经有能演示核心价值的产品或服务</li><li>有真实用户亲自尝试，而非只有朋友夸奖</li><li>有复用、留存、付款或明确采购意向等证据</li><li>知道下一笔钱将投入哪里、如何验证效果</li></ul></article>
+<section class="section" id="checklist"><div class="section-kicker">DECISION GATE</div><h2>什么时候才值得考虑融资？</h2><p class="section-desc">融资可以加快验证。先看用户行为、留存和付费证据，再决定资金用途。</p>
+<div class="guide"><article class="guide-card"><h3><span>先验证的 5 件事</span> <output id="score">0 / 5</output></h3><ul class="checks"><li><label><input type="checkbox"> 可以描述清楚一个特定用户与高频问题</label></li><li><label><input type="checkbox"> 已经有能演示核心价值的产品或服务</label></li><li><label><input type="checkbox"> 有真实用户亲自尝试，而非只有朋友夸奖</label></li><li><label><input type="checkbox"> 有复用、留存、付款或明确采购意向等证据</label></li><li><label><input type="checkbox"> 知道下一笔钱将投入哪里、如何验证效果</label></li></ul></article>
 <article class="guide-card"><h3>也要考虑反例</h3><p>部分硬科技、医疗器械、芯片及重资产研发项目，确实可能需要在商业化前融资。判断依据是研发周期、资本开支、法规与里程碑，而非“融资越早越好”。</p><p>黑客松能训练交付与认识合作者，但获奖和 Demo 都不等于产品市场匹配。</p><a href="https://www.ycombinator.com/library" target="_blank" rel="noopener noreferrer">补充学习：YC 创业资料库 ↗</a></article></div>
 </section>
-<section class="section" id="brand-contact"><div class="cta"><div><div class="section-kicker">BY AI 酋长 ANDY</div><h2>想把想法真正做出来？</h2><p>FreeFound 免费开源。需要 AI 产品、个人成长或商业化相关咨询，可通过官网了解服务。微信 <strong class="wechat-id">AIPMAndy</strong>。</p></div><div class="right"><button class="btn" type="button" id="wechat">复制微信号</button><a class="btn" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a class="btn" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a><a class="btn" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务 ↗</a></div></div></section>
+<section class="section" id="brand-contact"><div class="cta"><div><div class="section-kicker">BY ANDY</div><h2>想把想法真正做出来？</h2><p><span>FreeFound 免费开源。可通过官网了解 AI 产品、成长或商业化咨询。</span> <span>微信</span> <strong class="wechat-id">AIPMAndy</strong>。</p></div><div class="right"><button class="btn" type="button" id="wechat">复制微信号</button><a class="btn" href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy ↗</a><a class="btn" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a class="btn" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a><a class="btn" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务 ↗</a></div></div></section>
 </main>
-<footer><div class="shell footer-inner"><span>© <span id="year"></span> FreeFound · AI 酋长 Andy · 星觉科技 · 微信 AIPMAndy · 免费开源，信息持续校对中</span><div class="links"><a href="https://github.com/AIPMAndy/FreeFound" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网</a><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务</a><a href="https://github.com/AIPMAndy/FreeFound/issues" target="_blank" rel="noopener noreferrer">纠错反馈</a></div></div></footer>
+<footer class="shell"><span>© <span id="year"></span> FreeFound · Andy</span><a href="https://github.com/AIPMAndy/FreeFound/issues">纠错反馈 ↗</a></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 <script>
 (function(){
 "use strict";
+const {pick:T,localize}=siteUI;
+const tasks=[
+ ['找十个人，听他们讲上一次。','Talk to ten people.','选一个具体人群，问他们上次遇到问题时怎么解决，花了多少时间和钱。','Pick one audience. Ask about the last time they had the problem, what they tried and what it cost.','学做产品','访谈与入门','Interview guides'],
+ ['用一次小合作找队友。','Try a small project together.','去黑客松或开发者社区找互补的搭档。约定一次交付，看看能否一起做完。','Meet a potential co-founder through a hackathon or community. Agree on one small deliverable and finish it together.','找队友','找合伙人','Find co-founders'],
+ ['让人能亲手试一次。','Make one task work.','只做最核心的一个操作，交出能点击、能演示的原型，记下做不到的地方。','Build one working interaction. Show it to someone else and write down what the prototype still cannot do.','学做产品','找原型工具','Prototype tools'],
+ ['看五个人怎么用。','Watch five people try it.','请五位目标用户独立试用。记录卡住的地方、复用或付费意愿，再决定下一步。','Invite five target users to try it solo. Track what blocks them, who returns and who would pay before investing more.','找活动','找试用活动','Find events']
+];
+let week=Number(new URL(location.href).searchParams.get('week'));
+if(![1,2,3,4].includes(week))week=1;
+const get=id=>document.getElementById(id);
+function plan(i){
+ week=i;
+ const [zh,en,body,desc,cat,label,link]=tasks[i-1];
+ get('folio').textContent='WEEK 0'+i+'  /  04';
+ get('weekTitle').textContent=T(zh,en);get('assignment').textContent=T(body,desc);
+ get('related').textContent=T(label,link)+' ↓';
+ get('flag').setAttribute('transform','translate('+['24 97','148 49','277 84','396 39'][i-1]+')');
+ document.querySelectorAll('[data-week]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.week)===i));
+}
+document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>plan(+b.dataset.week));
+get('related').onclick=()=>change('resources',tasks[week-1][4]);
+get('share').onclick=e=>{const url=new URL(location.href);url.search='?week='+week;url.hash='roadmap';siteUI.copyLink(e.currentTarget,url)};
+document.querySelector('.checks').onchange=()=>get('score').textContent=document.querySelectorAll('.checks input:checked').length+' / 5';
+document.querySelector('.tabbar').onkeydown=e=>{
+ if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+ const tabs=[...document.querySelectorAll('[data-tab]')];
+ const idx=e.key==='Home'?0:e.key==='End'?2:(tabs.indexOf(e.target)+(e.key==='ArrowRight'?1:2))%3;
+ e.preventDefault();tabs[idx].click();tabs[idx].focus();
+};
+plan(week);
 var DATA={resources:[],hackathons:[],incubators:[]};
-var active="resources";
+var active="resources",requestedTopic="";
+const loading={resources:'loading',hackathons:'loading',incubators:'loading'};
 var q=document.getElementById("query"),topic=document.getElementById("topic"),vis=document.getElementById("visibility"),out=document.getElementById("items"),summary=document.getElementById("summary");
 var today=new Date();var todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
-document.getElementById("asof").textContent="浏览日期："+todayISO+" · 不是实时报名数据";
+
 document.getElementById("year").textContent=today.getFullYear();
 function el(tag,cls,t){var x=document.createElement(tag);if(cls)x.className=cls;if(t!==undefined)x.textContent=String(t);return x}
 function safeLink(value){try{var u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"?u.href:null}catch(e){return null}}
-function words(x){return [x.title,x.name,x.location,x.organizer,x.source,x.focus,x.type,x.description,(x.tags||[]).join(" "),(x.services||[]).join(" "),x.category].filter(Boolean).join(" ").toLowerCase()}
+const enSearch={"devpost": "Devpost \u00b7 Hackathons|Filter events by location, eligibility and format. Check deadlines on each event page.", "mlh": "Major League Hacking (MLH)|Find student hackathons in your region and check upcoming dates.", "huodongxing": "Huodongxing \u00b7 China events|Search for local hackathons, developer events or AI meetups. Verify listings with the organizer.", "github-hackathon": "GitHub \u00b7 Hackathon projects|Explore working demos, repositories and product presentations for inspiration.", "yc-library": "Y Combinator Library|Learn how founders interview customers, validate products, build teams and grow.", "cofounder": "YC Co-Founder Matching|Meet potential co-founders and test the partnership with a small project.", "startup-school": "YC Startup School|Explore a community and courses for early-stage founders. Check eligibility on YC.", "hackertrip": "HackerTrip \u00b7 China hackathons|Browse events by month and confirm dates directly with the hosts.", "modelscope": "ModelScope \u00b7 AI prototypes|Explore open models, datasets and demos to test whether an AI feature is feasible."};
+function words(x){return [x.title,x.name,x.location,siteUI.label(x.location),siteUI.label(x.type),siteUI.label(x.focus),x.organizer,x.source,x.focus,x.type,x.description,siteUI.pick("",enSearch[x.id]||""),(x.tags||[]).join(" "),(x.services||[]).join(" "),x.category].filter(Boolean).join(" ").toLowerCase()}
 function endDate(x){var parts=String(x.time||"").match(/\d{4}\.\d{2}\.\d{2}/g)||[];if(!parts.length)return null;return parts[parts.length-1].replace(/\./g,"-")}
 function state(x){var e=endDate(x);if(!e)return "时间待核";return e<todayISO?"已结束":"日期未过（报名待核）"}
 function options(){var cats=active==="resources" ? [...new Set(DATA.resources.map(function(x){return x.category}).filter(Boolean))] : active==="incubators" ? [...new Set(DATA.incubators.map(function(x){return x.type}).filter(Boolean))]:[...new Set(DATA.hackathons.map(function(x){return x.location}).filter(Boolean))];topic.replaceChildren(el("option","", "全部主题"));topic.firstChild.value="";cats.sort().forEach(function(c){var opt=el("option","",c);opt.value=c;topic.appendChild(opt)});topic.style.display=active==="hackathons"||cats.length? "":"none";vis.style.display=active==="hackathons"?"":"none"}
@@ -93,23 +517,71 @@ function record(x){var item=el("article","item"),main=el("div","item-main"),head
 var name=x.title||x.name||"未命名资源";head.appendChild(el("h3","",name));var flag=active==="hackathons"?state(x):active==="incubators"?"待核验":x.category||"资源";
 head.appendChild(el("span","pill "+(active==="hackathons"?"amber":active==="resources"?"blue":""),flag));main.appendChild(head);
 if(x.description)main.appendChild(el("p","",x.description));
-if(active==="hackathons"){main.appendChild(el("p","", [x.time||"时间未提供",x.location||"地区未提供"].join(" · ")));main.appendChild(el("p","meta","来源："+(x.source||"未知")+(x.verified_at?" · 最近人工核验："+x.verified_at:" · 来源尚待人工复核")));if(x.deadline)main.appendChild(el("p","", "官方截止："+x.deadline+"（以主办方更新为准）"));if(x.eligibility)main.appendChild(el("p","", "资格限制："+x.eligibility))}
-if(active==="incubators"){main.appendChild(el("p","",[x.location||"地点待核",x.type||"类型待核",x.focus||""].filter(Boolean).join(" · ")));main.appendChild(el("p","meta","机构及服务状态未独立核验，请在官网确认地址、资格及申请开放情况"))}
+if(active==="hackathons"){main.appendChild(el("p","", [x.time||"时间未提供",siteUI.label(x.location)||"地区未提供"].join(" · ")));main.appendChild(el("p","meta",T("来源：","Source · ")+(siteUI.label(x.source)||"未知")+(x.verified_at?T(" · 最近人工核验："," · Checked ")+x.verified_at:T(" · 来源尚待人工复核"," · Unverified"))));if(x.deadline)main.appendChild(el("p","", T("官方截止：","Deadline · ")+x.deadline+T("（以主办方更新为准）"," (confirm with host)")));if(x.eligibility)main.appendChild(el("p","", T("资格限制：","Eligibility · ")+siteUI.label(x.eligibility)))}
+if(active==="incubators"){main.appendChild(el("p","",[x.location||"地点待核",x.type||"类型待核",x.focus||""].filter(Boolean).map(siteUI.label).join(" · ")));main.appendChild(el("p","meta","机构及服务状态未独立核验，请在官网确认地址、资格及申请开放情况"))}
 if(active==="resources")main.appendChild(el("p","meta","平台入口 · 具体活动/服务规则请以来源网站为准"));
 item.appendChild(main);var url=safeLink(x.url||x.link||x.website);
-if(url){var a=el("a","item-link",active==="resources"?"前往官网 ↗":"查看来源 ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer nofollow";a.setAttribute("aria-label","打开"+name+"的外部链接");item.appendChild(a)}
+if(url){var a=el("a","item-link",active==="resources"?"前往官网 ↗":"查看来源 ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer nofollow";a.setAttribute("aria-label",siteUI.label(a.textContent)+" · "+siteUI.label(name));item.appendChild(a)}
 return item}
-function render(){var arr=DATA[active]||[],term=q.value.trim().toLowerCase(),cat=topic.value;
+function render(){
+ const pending=loading[active]==='loading';
+ const failed=loading[active]==='failed';
+ out.setAttribute('aria-busy',String(pending));
+ topic.disabled=vis.disabled=pending||failed;
+ if(pending||failed){
+  get('asof').textContent='';
+  summary.textContent=siteUI.label(pending?'正在加载数据…':'数据暂时不可用');
+  out.replaceChildren();
+  if(failed){
+   const note=el('div','empty');
+   const retry=el('button','btn primary',T('重新加载','Try again'));
+   retry.type='button';
+   retry.onclick=()=>{q.focus();loadDirectory(active)};
+   const repo=el('a','',T('查看仓库 ↗','View repository ↗'));
+   repo.href='https://github.com/AIPMAndy/FreeFound/tree/main/data';
+   note.append(el('h3','',T('此目录未能加载','Directory unavailable')),
+    el('p','',T('可以重试，或先浏览其他目录。','Try again or browse another directory.')),retry,repo);
+   out.append(note);
+  }
+  return;
+ }
+ get('asof').textContent=T('浏览日期 '+todayISO+' · 非实时数据','Viewed '+todayISO+' · Recorded data');
+ var arr=DATA[active]||[],term=q.value.trim().toLowerCase(),cat=topic.value;
 arr=arr.filter(function(x){return(!term||words(x).includes(term))&&(!cat||(active==="resources"?x.category:active==="incubators"?x.type:x.location)===cat)&&(active!=="hackathons"||vis.value!=="current"||(endDate(x)&&endDate(x)>=todayISO))});
-summary.textContent= "显示 "+arr.length+" / "+(DATA[active]||[]).length+" 条 · "+(active==="resources"?"长期资源入口":active==="hackathons"?"历史活动与日期记录（当前报名状态未确认）":"机构线索（未经运营状态核验）");
-out.replaceChildren();if(!arr.length){var empty=el("div","empty");empty.appendChild(el("h3","","没有符合条件的记录"));empty.appendChild(el("p","",active==="hackathons"?"站内尚未确认任何可报名的新活动。优先在 Devpost 或 MLH 官方平台查找最新信息。":"换一个搜索词或筛选条件试试。"));var a=el("a","","浏览官方黑客松目录 ↗");a.href="https://devpost.com/hackathons";a.target="_blank";a.rel="noopener noreferrer";empty.appendChild(a);out.appendChild(empty);return}
-var frag=document.createDocumentFragment();arr.forEach(function(x){frag.appendChild(record(x))});out.appendChild(frag)}
-function change(tab){active=tab;q.value="";vis.value="all";document.querySelectorAll("[data-tab]").forEach(function(b){var on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false")});options();render()}
+summary.textContent=siteUI.english ? arr.length+' / '+DATA[active].length+' · '+({resources:'Official directories',hackathons:'Original event titles · archive only',incubators:'Original organization names · verify status'})[active] : '显示 '+arr.length+" / "+(DATA[active]||[]).length+" 条 · "+(active==="resources"?"长期资源入口":active==="hackathons"?"历史活动与日期记录（当前报名状态未确认）":"机构线索（未经运营状态核验）");
+out.replaceChildren();if(!arr.length){var empty=el("div","empty");empty.appendChild(el("h3","","没有符合条件的记录"));empty.appendChild(el("p","",active==="hackathons"&&vis.value==="current"?"站内尚未确认任何可报名的新活动。优先在 Devpost 或 MLH 官方平台查找最新信息。":"换一个搜索词或筛选条件试试。"));
+var reset=el("button","btn primary",T("清空筛选","Clear filters"));
+reset.type="button";
+reset.onclick=function(){change(active);q.focus()};
+empty.appendChild(reset);
+if(active==="hackathons"){
+var a=el("a","","浏览官方黑客松目录 ↗");a.href="https://devpost.com/hackathons";a.target="_blank";a.rel="noopener noreferrer";empty.appendChild(a)}
+out.appendChild(empty);localize(out);return}
+var frag=document.createDocumentFragment();arr.forEach(function(x){frag.appendChild(record(x))});out.appendChild(frag);localize(out)}
+function change(tab,category=""){active=tab;requestedTopic=category;q.value="";vis.value="all";document.querySelectorAll("[data-tab]").forEach(function(b){var on=b.dataset.tab===tab;b.classList.toggle("active",on);b.tabIndex=on?0:-1;b.setAttribute("aria-selected",on?"true":"false")});options();localize(topic);topic.value=category;render()}
 document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){change(b.dataset.tab)})});
 q.addEventListener("input",render);topic.addEventListener("change",render);vis.addEventListener("change",render);
-function toast(message){var n=document.getElementById("notice");n.textContent=message;n.classList.add("show");setTimeout(function(){n.classList.remove("show")},2500)}
+window.addEventListener('site-language',()=>{plan(week);render()});
+function toast(message){var n=document.getElementById("notice");n.textContent=message;localize(n);n.classList.add("show");setTimeout(function(){n.classList.remove("show")},2500)}
 document.getElementById("wechat").addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText("AIPMAndy").then(function(){toast("已复制微信号 AIPMAndy")}).catch(function(){toast("请手动复制：AIPMAndy")})}else{toast("请手动复制微信号：AIPMAndy")}});
-Promise.all([fetch("./data/resources.json"),fetch("./data/hackathons.json"),fetch("./data/incubators.json")].map(function(p){return p.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})})).then(function(all){if(!all.every(Array.isArray))throw new Error("数据格式错误");DATA.resources=all[0];DATA.hackathons=all[1];DATA.incubators=all[2];change("resources")}).catch(function(e){summary.textContent="数据暂时不可用";out.replaceChildren();var note=el("div","empty");note.appendChild(el("h3","","加载失败"));note.appendChild(el("p","","请刷新页面，或到 GitHub 查看原始数据。"));var a=el("a","","查看仓库 ↗");a.href="https://github.com/AIPMAndy/FreeFound";note.appendChild(a);out.appendChild(note);console.error("FreeFound data:",e)});
+async function loadDirectory(key){
+ loading[key]='loading';
+ if(key===active)render();
+ try{
+  const response=await fetch('./data/'+key+'.json');
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw new Error('Invalid list');
+  DATA[key]=rows;
+  loading[key]='ready';
+ }catch(error){
+  loading[key]='failed';
+ }
+ if(key!==active)return;
+ options();localize(topic);topic.value=requestedTopic;
+ render();
+}
+Object.keys(DATA).forEach(loadDirectory);
 })();
 </script>
 </body>
