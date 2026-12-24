@@ -17,6 +17,7 @@
 <meta name="description" content="给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。">
 <meta name="theme-color" content="#faf8f1">
 <link rel="canonical" href="https://aipmandy.github.io/FreeFound/">
+<link rel="describedby" type="text/plain" title="阅读导引" href="https://aipmandy.github.io/FreeFound/llms.txt">
 <link rel="alternate" hreflang="zh-CN" href="https://aipmandy.github.io/FreeFound/?lang=zh">
 <link rel="alternate" hreflang="en" href="https://aipmandy.github.io/FreeFound/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://aipmandy.github.io/FreeFound/">
@@ -118,6 +119,9 @@ html:lang(en) h1 em{font-style:italic}
 .cta{background:var(--mint);align-items:center;margin:0}
 .right .btn{background:var(--sheet)}
 .right .btn:hover{background:var(--ink)}
+#interview{margin:12px 0 20px}
+#interview summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#interview ol{padding-inline-start:1.5em;margin:.8em 0}
 footer{padding:28px 0;border-top:1px solid var(--rule)}
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:var(--paper);background:var(--ink);padding:12px 20px;visibility:hidden;z-index:10;border-radius:9px}
 #notice.show{visibility:visible}
@@ -151,6 +155,12 @@ html:lang(en) .weeks button{padding-inline:4px;text-align:center}
 window.siteUI = (() => {
   const [site,titles,descriptions,live] = ["FreeFound", ["FreeFound · 30 天创业实践指南", "FreeFound · A 30-day startup field guide"], ["给大学生和独立开发者的创业实践指南。按周做访谈、找队友、做原型和验证需求，浏览黑客松与孵化器。", "A four-week startup field guide. Interview users, find co-founders, prototype and test demand with curated resources."], false];
   const labels = {
+  "访谈提纲": "Interview questions",
+  "你上一次遇到这个问题是什么时候？": "When did you last run into this problem?",
+  "当时用了什么办法？花了多少时间或钱？": "What did you try? How much time or money did it cost?",
+  "哪一步最费劲？为什么还在用原来的办法？": "Which step took the most effort? Why do you still do it this way?",
+  "记录时把对方做过的事和你自己的猜测分开。下次访谈，用一个具体事例验证你的猜测。": "Separate what the person did from what you inferred. Test your interpretation with a concrete example in the next interview.",
+  "四周计划与访谈提纲": "Four-week plan and interview prompts (Chinese)",
   "跳到主要内容": "Skip to content",
   "主导航": "Main navigation",
   "复制微信号": "Copy WeChat ID",
@@ -448,6 +458,15 @@ window.siteUI = (() => {
 <h2 id="weekTitle">找十个人，听他们讲上一次。</h2><p id="assignment">选一个具体人群，问他们上次遇到问题时怎么解决，花了多少时间和钱。</p><div class="folio"><a class="btn primary" href="#directory" id="related">访谈与入门 ↓</a><a class="plain" href="https://github.com/AIPMAndy/FreeFound/blob/main/guides/30-day-startup.md">完整计划 ↗</a></div>
 </article></section>
 <section class="section" id="directory"><div class="section-kicker">RESOURCE LIBRARY</div><h2>创业资源库</h2><p class="section-desc">先查官方入口。活动日期、报名资格和开放状态请以主办方最新公告为准。</p>
+<details class="note" id="interview">
+  <summary>访谈提纲</summary>
+  <ol>
+    <li>你上一次遇到这个问题是什么时候？</li>
+    <li>当时用了什么办法？花了多少时间或钱？</li>
+    <li>哪一步最费劲？为什么还在用原来的办法？</li>
+  </ol>
+  <p>记录时把对方做过的事和你自己的猜测分开。下次访谈，用一个具体事例验证你的猜测。</p>
+</details>
 <div class="panel"><div class="panel-head">
 <div class="tabbar" role="tablist" aria-label="资源分类">
 <button class="tab active" role="tab" aria-selected="true" data-tab="resources">精选入口</button>
@@ -464,7 +483,7 @@ window.siteUI = (() => {
 </section>
 <section class="section" id="brand-contact"><div class="cta"><div><div class="section-kicker">BY ANDY</div><h2>想把想法真正做出来？</h2><p><span>FreeFound 免费开源。可通过官网了解 AI 产品、成长或商业化咨询。</span> <span>微信</span> <strong class="wechat-id">AIPMAndy</strong>。</p></div><div class="right"><button class="btn" type="button" id="wechat">复制微信号</button><a class="btn" href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy ↗</a><a class="btn" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a class="btn" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a><a class="btn" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务 ↗</a></div></div></section>
 </main>
-<footer class="shell"><span>© <span id="year"></span> FreeFound · Andy</span><a href="https://github.com/AIPMAndy/FreeFound/issues">纠错反馈 ↗</a></footer>
+<footer class="shell"><span>© <span id="year"></span> FreeFound · Andy</span><a href="./llms.txt" hreflang="zh-CN">四周计划与访谈提纲</a><a href="https://github.com/AIPMAndy/FreeFound/issues">纠错反馈 ↗</a></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 <script>
 (function(){

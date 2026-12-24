@@ -1,6 +1,29 @@
-# FreeFound：先做产品，再谈融资
+# FreeFound · 用 30 天验证一个创业想法
 
-面向大学生、独立开发者和早期团队的创业资源入口与 0 到 1 行动指南，先做产品再谈融资。
+> [打开创业实践指南](https://aipmandy.github.io/FreeFound/)，按你现在遇到的难题选一周。每周都有一个可以交给别人试用或核对的结果。
+
+## 怎样判断一个想法值得做？
+
+例如给求职的同学做投递记录工具。先请他回忆上次漏掉截止日期的经过，再看他原来用表格还是日历。等有了能用的原型，请他自己添加下一条提醒。能否独立完成、下次还会不会用，比口头说“不错”更有参考价值。这个例子用于演示访谈方法。
+
+- [第一周，确认问题](https://aipmandy.github.io/FreeFound/?week=1#roadmap)：约十位同一类用户，记录他们上一次遇到问题的情境、替代办法、耗时和成本。
+- [访谈提纲](https://aipmandy.github.io/FreeFound/#interview)：区分实际行为和自己的判断，保留待核实的问题。
+- [第二周，找搭档](https://aipmandy.github.io/FreeFound/?week=2#roadmap)：约定一个小任务和交付时间，试一次分工。
+- [第三周，做原型](https://aipmandy.github.io/FreeFound/?week=3#roadmap)：只做一件事，让别人能从输入走到结果。
+- [第四周，看真实使用](https://aipmandy.github.io/FreeFound/?week=4#roadmap)：让五位目标用户独立试用，记下卡点、复用和付费意愿。
+- [融资前的五项检查](https://aipmandy.github.io/FreeFound/#checklist)：对照需求证据和下一步资金用途。硬件和受监管项目还要考虑前期投入与审批周期。
+
+## 怎么查创业活动？
+
+[资源库](https://aipmandy.github.io/FreeFound/#directory)可以按关键词查找学习入口、黑客松档案和孵化机构。引用活动时写明届次、原始日期和主办方。历史记录无法证明报名仍开放，机构服务需回到官网复核。
+
+- [资源入口](https://aipmandy.github.io/FreeFound/data/resources.json)：按类别查名称、用途和原始网址。
+- [黑客松档案](https://aipmandy.github.io/FreeFound/data/hackathons.json)：按 time、organizer 和 link 核对每场活动。
+- [孵化机构线索](https://aipmandy.github.io/FreeFound/data/incubators.json)：先看 verification_status，再查来源和官方网站。
+
+[完整的 30 天实践方案](https://aipmandy.github.io/FreeFound/guides/30-day-startup.md)附每周交付物和需要重新考虑方向的迹象。
+
+## 项目信息
 
 - 作者：AI酋长Andy（AI Chief Andy，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - English: AI Chief Andy (@AIPMAndy on GitHub and X) is co-founder of 流量 AI and founder of 星觉 AI at 星觉科技 in Beijing.
