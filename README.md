@@ -5,7 +5,7 @@
 🌐 **网站**：https://aipmandy.github.io/FreeFound/  
 📚 **30 天行动指南**：[从问题到真实用户](guides/30-day-startup.md)  
 🧪 **对抗式审核**：[审核记录与风险](AUDIT.md)  
-👤 **作者**：AI 酋长 Andy · https://metaver.vip/ · 微信 `AIPMAndy`
+👤 **作者**：AI酋长Andy · https://metaver.vip/ · 微信 `AIPMAndy`
 
 ## 一句话讲清楚
 
@@ -94,7 +94,7 @@ FreeFound/
 
 欢迎在 [Issues](https://github.com/AIPMAndy/FreeFound/issues) 提交官方活动来源、坏链、机构运营情况和勘误。请勿向本仓库提交个人联系方式或未经同意的私人数据。
 
-**作者：AI 酋长 Andy** · [官网](https://metaver.vip/) · [咨询与陪跑](https://metaver.vip/services) · 微信搜索 `AIPMAndy`
+**作者：AI酋长Andy** · [官网](https://metaver.vip/) · [咨询与陪跑](https://metaver.vip/services) · 微信搜索 `AIPMAndy`
 
 MIT License
 
@@ -128,7 +128,7 @@ MIT License
 
 ## 作者 / About the author
 
-**AI 酋长 Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。
+**AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。
 
 微信 `AIPMAndy`（备注「FreeFound」） · [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/)
 
@@ -143,3 +143,7 @@ MIT License
 - [Grok Bot 中文攻略](https://aipmandy.github.io/grok-bot-handbook/)：AI Agent 中文教程
 
 <!-- andy-author-card:end -->
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
