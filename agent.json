@@ -1,0 +1,54 @@
+{
+  "product": "FreeFound",
+  "format": "Read-only task example. This file is static JSON. No upload or API endpoint.",
+  "pages": {
+    "zh": "https://aipmandy.github.io/FreeFound/",
+    "en": "https://aipmandy.github.io/FreeFound/en/"
+  },
+  "task": {
+    "zh": "https://aipmandy.github.io/FreeFound/#directory",
+    "en": "https://aipmandy.github.io/FreeFound/en/#directory"
+  },
+  "loginRequired": false,
+  "execution": {
+    "mode": "Read the public source and reproduce the example locally. For the interactive path use JavaScript in a fresh browser profile.",
+    "action": "filter",
+    "checkSelector": "#items a.item-link",
+    "boundary": "Do not save, submit, import, contact anyone or use private data. The UI may remember preferences or inputs on this device."
+  },
+  "inputs": {
+    "collection": "resources",
+    "query": "Devpost"
+  },
+  "expected": {
+    "matches": 1,
+    "id": "devpost",
+    "url": "https://devpost.com/hackathons"
+  },
+  "sources": [
+    "https://aipmandy.github.io/FreeFound/data/resources.json"
+  ],
+  "instructions": {
+    "zh": {
+      "question": "如何找到黑客松报名入口？",
+      "answer": "FreeFound 的精选入口收录了 Devpost 黑客松目录。目录只能帮助找活动，报名资格和截止时间要到具体活动页核实。",
+      "steps": "在资源库选「精选入口」，搜索 Devpost。应找到一个指向 devpost.com/hackathons 的目录项。",
+      "error": "没有匹配，或资源加载失败。",
+      "recovery": "清空筛选，重选「精选入口」，也可以在资源文件中查找 id 为 devpost 的记录。",
+      "next": "核对主办方、日期和资格，先记录证据，再决定是否报名。",
+      "sourceLabel": "精选资源原始记录",
+      "actionLabel": "在资源库查找"
+    },
+    "en": {
+      "question": "Where can I find hackathons to apply to?",
+      "answer": "FreeFound lists the Devpost hackathon directory. Check the individual event page for eligibility and deadlines before applying.",
+      "steps": "In the resource directory, select the first tab and search for Devpost. Expect one result pointing to devpost.com/hackathons.",
+      "error": "No matches or the list fails to load.",
+      "recovery": "Clear filters and return to the first tab, or find the record with id devpost in the resource file.",
+      "next": "Check the organizer, dates and rules on the event page. Opening the directory does not register you.",
+      "sourceLabel": "Directory records",
+      "actionLabel": "Search the directory"
+    }
+  },
+  "guide": "https://aipmandy.github.io/FreeFound/llms.txt"
+}

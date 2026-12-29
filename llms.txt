@@ -1,5 +1,14 @@
 # FreeFound · 用 30 天验证一个创业想法
 
+## Reproduce one task / 复核一个示例
+
+[English](https://aipmandy.github.io/FreeFound/en/) · [中文](https://aipmandy.github.io/FreeFound/) · [agent.json](https://aipmandy.github.io/FreeFound/agent.json)
+
+- [Where can I find hackathons to apply to?](https://aipmandy.github.io/FreeFound/en/#directory) FreeFound lists the Devpost hackathon directory. Check the individual event page for eligibility and deadlines before applying. In the resource directory, select the first tab and search for Devpost. Expect one result pointing to devpost.com/hackathons.
+- [如何找到黑客松报名入口？](https://aipmandy.github.io/FreeFound/#directory) FreeFound 的精选入口收录了 Devpost 黑客松目录。目录只能帮助找活动，报名资格和截止时间要到具体活动页核实。 在资源库选「精选入口」，搜索 Devpost。应找到一个指向 devpost.com/hackathons 的目录项。
+- [Directory records](https://aipmandy.github.io/FreeFound/data/resources.json) · Check the organizer, dates and rules on the event page. Opening the directory does not register you.
+- Read-only example. No login or remote API required. Read the static example without JavaScript, or use a fresh browser for the interactive steps. The tool may remember settings locally.
+
 > [打开创业实践指南](https://aipmandy.github.io/FreeFound/)，按你现在遇到的难题选一周。每周都有一个可以交给别人试用或核对的结果。
 
 ## 怎样判断一个想法值得做？

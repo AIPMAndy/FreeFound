@@ -7,6 +7,14 @@
 🧪 **对抗式审核**：[审核记录与风险](AUDIT.md)  
 👤 **作者**：AI酋长Andy · https://metaver.vip/ · 微信 `AIPMAndy`
 
+## 可复核示例 · Reproducible example
+
+[English](https://aipmandy.github.io/FreeFound/en/) · [中文](https://aipmandy.github.io/FreeFound/) · [Agent JSON](agent.json) · [AI 导读](llms.txt)
+
+如何找到黑客松报名入口？ FreeFound 的精选入口收录了 Devpost 黑客松目录。目录只能帮助找活动，报名资格和截止时间要到具体活动页核实。
+
+Where can I find hackathons to apply to? FreeFound lists the Devpost hackathon directory. Check the individual event page for eligibility and deadlines before applying. [Try the example](https://aipmandy.github.io/FreeFound/en/#directory).
+
 ## 一句话讲清楚
 
 大学生创业，先找真实需求，认识开发者，做出 Demo，找用户验证，再决定要不要融资。黑客松是学习和合作机会，不等于已经找到了市场。
